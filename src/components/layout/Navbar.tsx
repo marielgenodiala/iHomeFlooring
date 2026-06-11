@@ -12,17 +12,23 @@ const productCategories = [
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled]       = useState(false);
+  const pathname = usePathname();
+  const [scrolled, setScrolled]       = useState(pathname !== '/');
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
-  const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 60);
+    const onScroll = () => {
+      if (pathname === '/') {
+        setScrolled(window.scrollY > 60);
+      } else {
+        setScrolled(true);
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     setSidebarOpen(false);

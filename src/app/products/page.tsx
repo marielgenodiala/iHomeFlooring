@@ -1,18 +1,26 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { categories } from '@/lib/products';
 
 export const metadata = {
   title: 'Products — iHome Flooring Sydney',
-  description: 'Browse timber, hybrid, laminate and bamboo flooring ranges.',
+  description: 'Browse our premium timber flooring ranges.',
 };
 
 export default function Products() {
-  const ranges = [
-    { num: '01', title: 'Timber', href: '/products/timber', img: '/assets/design/img-1.jpg', desc: 'Solid hardwood and engineered oak.' },
-    { num: '02', title: 'Hybrid', href: '/products/hybrid', img: '/assets/design/img-13.jpg', desc: '100% waterproof and durable.' },
-    { num: '03', title: 'Laminate', href: '/products/laminate', img: '/assets/design/img-14.jpg', desc: 'Timber look at great value.' },
-    { num: '04', title: 'Bamboo', href: '/products/bamboo', img: '/assets/design/img-15.jpg', desc: 'Sustainable and hardwearing.' },
-  ];
+  const images = {
+    'hybrid-timber-flooring': '/assets/design/img-13.jpg',
+    'laminate-timber-flooring': '/assets/design/img-14.jpg',
+    'engineered-timber-flooring': '/assets/design/img-1.jpg',
+  };
+
+  const ranges = categories.map((cat, idx) => ({
+    num: String(idx + 1).padStart(2, '0'),
+    title: cat.name,
+    href: `/products/${cat.id}`,
+    img: images[cat.id as keyof typeof images] || '/assets/design/img-1.jpg',
+    desc: cat.description,
+  }));
 
   return (
     <>

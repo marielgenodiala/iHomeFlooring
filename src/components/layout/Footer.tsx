@@ -48,10 +48,9 @@ export function Footer() {
           <div className="f-col">
             <h4>Products</h4>
             <ul>
-              <li><Link href="/products/timber">Timber</Link></li>
-              <li><Link href="/products/hybrid">Hybrid</Link></li>
-              <li><Link href="/products/laminate">Laminate</Link></li>
-              <li><Link href="/products/bamboo">Bamboo</Link></li>
+              <li><Link href="/products/hybrid-timber-flooring">Hybrid Timber</Link></li>
+              <li><Link href="/products/laminate-timber-flooring">Laminate Timber</Link></li>
+              <li><Link href="/products/engineered-timber-flooring">Engineered Timber</Link></li>
             </ul>
           </div>
 

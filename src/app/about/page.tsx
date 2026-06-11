@@ -1,12 +1,32 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
-
-export const metadata = {
-  title: 'About Us — iHome Flooring Sydney',
-  description: 'Family-run Sydney flooring specialists with 20+ years of experience. Learn about our story, values and team.',
-};
+import { useState } from 'react';
 
 export default function About() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalIdx, setModalIdx] = useState(0);
+
+  const galleryImages = [
+    { src: '/assets/design/about-images/img-13.jpg', alt: 'Flooring showroom' },
+    { src: '/assets/design/about-images/img-14.jpg', alt: 'Floor detail' },
+    { src: '/assets/design/about-images/img-11 (1).jpg', alt: 'Wood samples' },
+  ];
+
+  const openModal = (idx: number) => {
+    setModalIdx(idx);
+    setModalOpen(true);
+  };
+
+  const prevImage = () => {
+    setModalIdx((modalIdx - 1 + galleryImages.length) % galleryImages.length);
+  };
+
+  const nextImage = () => {
+    setModalIdx((modalIdx + 1) % galleryImages.length);
+  };
+
   return (
     <>
       {/* PAGE HERO */}
@@ -17,131 +37,148 @@ export default function About() {
             <span className="sep">→</span>
             <span>About Us</span>
           </div>
-          <div className="page-hero-grid">
-            <div>
-              <span className="eyebrow">Our story</span>
-              <h1 className="mt-s">Built on craft,<br />driven by&nbsp;people.</h1>
-              <p className="lead mt-s">For over two decades, iHome Flooring has transformed Sydney homes with floors that are beautiful, durable and worth every cent. We&apos;re a family business, and we act like it.</p>
+          <h1>About Us</h1>
+          <p className="lead">Experience flooring that combines beauty with performance – experience iHome Flooring.</p>
+        </div>
+      </section>
+
+      {/* GALLERY */}
+      <section style={{ paddingBlock: '64px 48px' }} className="on-cream">
+        <div className="wrap">
+          <div className="about-gallery">
+            {galleryImages.map((img, idx) => (
+              <button
+                key={idx}
+                onClick={() => openModal(idx)}
+                className="reveal"
+                style={{
+                  position: 'relative',
+                  height: 'clamp(220px, 32vh, 300px)',
+                  overflow: 'hidden',
+                  cursor: 'pointer',
+                  border: 'none',
+                  padding: 0,
+                  background: 'none',
+                }}
+                aria-label={`View ${img.alt}`}
+              >
+                <Image src={img.src} alt={img.alt} fill className="object-cover" style={{ transition: 'transform .35s ease' }} />
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MODAL */}
+      {modalOpen && (
+        <>
+          <div className="gal-overlay" onClick={() => setModalOpen(false)} aria-hidden="true" />
+          <div className="gal-modal">
+            <button
+              className="gal-close"
+              onClick={() => setModalOpen(false)}
+              aria-label="Close image"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+            <button className="gal-nav gal-nav-prev" onClick={prevImage} aria-label="Previous image">
+              ‹
+            </button>
+            <div className="gal-modal-img" style={{ position: 'relative' }}>
+              <Image src={galleryImages[modalIdx].src} alt={galleryImages[modalIdx].alt} fill className="object-contain" />
             </div>
-            <div className="reveal">
-              <div style={{ width: '100%', height: '380px', borderRadius: '6px', overflow: 'hidden', position: 'relative', background: 'var(--cream)' }}>
-                <Image src="/assets/design/about-image3.jpg" alt="iHome Flooring showroom" fill className="object-cover" />
-              </div>
+            <button className="gal-nav gal-nav-next" onClick={nextImage} aria-label="Next image">
+              ›
+            </button>
+          </div>
+        </>
+      )}
+
+      {/* MISSION / VALUES */}
+      <section style={{ paddingBlock: '64px' }} className="on-cream">
+        <div className="wrap">
+          <h2 className="h2" style={{ marginBottom: '56px', marginTop: 0 }}>Values that guide every project.</h2>
+          <div className="mission-vision-grid">
+            <div className="reveal" style={{ paddingBlock: '32px', borderTop: '2px solid var(--gold)' }}>
+              <h3 style={{ marginBottom: '18px', fontSize: '1.15rem', fontWeight: 700, color: 'var(--ink)' }}>Our Mission</h3>
+              <p style={{ margin: 0, fontSize: '0.96rem', lineHeight: 1.7, color: 'var(--ink-soft)' }}>To provide high-quality, durable, and stylish flooring solutions that enhance the beauty and functionality of every home. We are committed to delivering exceptional service, expert guidance, and personalized solutions tailored to our customers&apos; unique needs, ensuring a seamless experience from selection to installation.</p>
+            </div>
+            <div className="reveal" style={{ paddingBlock: '32px', borderTop: '2px solid var(--gold)' }}>
+              <h3 style={{ marginBottom: '18px', fontSize: '1.15rem', fontWeight: 700, color: 'var(--ink)' }}>Our Vision</h3>
+              <p style={{ margin: 0, fontSize: '0.96rem', lineHeight: 1.7, color: 'var(--ink-soft)' }}>To become the leading flooring provider, recognized for our dedication to quality, innovation, and sustainable practices. We strive to create spaces that inspire and endure, empowering homeowners to achieve their dream interiors with flooring solutions that stand the test of time.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* STORY */}
+      {/* ABOUT CONTENT */}
       <section className="section">
         <div className="wrap">
           <div className="prose-2">
-            <div className="p-sticky reveal">
-              <span className="eyebrow">How it started</span>
-              <h2 className="h2 mt-s">Twenty years of getting it right.</h2>
-              <div className="mt-l"><Link className="link-arrow" href="/contact">Come visit us →</Link></div>
+            <div className="p-sticky reveal" style={{ marginTop: 0 }}>
+              <h2 className="h2 mt-s">Flooring that transforms homes.</h2>
             </div>
             <div className="reveal">
-              <p>iHome Flooring began in 2004 from a single passion: a belief that great floors don&apos;t just look good — they change the way a home feels. What started as a small supply-and-install operation in Sydney&apos;s North Shore has grown into one of the city&apos;s most trusted flooring businesses, with two showrooms and a team of expert craftsmen who care deeply about every project they touch.</p>
-              <p className="muted">We&apos;ve always done things differently. Where others subcontract installation, we keep everything in-house. Where others push product, we guide — spending as much time as needed to understand your space, your lifestyle and your budget before recommending a single board. That hands-on, honest approach has earned us thousands of happy clients and a reputation we&apos;re genuinely proud of.</p>
-              <p className="muted">Today, iHome supplies and installs Timber, Hybrid, Laminate and Bamboo flooring across Sydney&apos;s North Shore and Inner West — from first measure to final polish, with a workmanship guarantee on every job.</p>
-              <div className="about-stats mt-l">
-                <div className="stat"><div className="n">20<span className="u">+</span></div><div className="l">Years in business</div></div>
-                <div className="stat"><div className="n">2,400<span className="u">+</span></div><div className="l">Projects completed</div></div>
-                <div className="stat"><div className="n">2</div><div className="l">Sydney showrooms</div></div>
-              </div>
+              <p>At iHome Flooring, we believe that the right flooring can transform a house into a home. With years of expertise in Timber, Bamboo, Laminate, and Hybrid flooring, our team is dedicated to bringing your vision to life with products that balance beauty, durability, and affordability.</p>
+              <p className="muted">We pride ourselves on our hands-on approach, guiding you through each step of the flooring journey — from selection to installation — to ensure a result that meets your highest expectations. By combining premium materials with skilled craftsmanship and personalized service, iHome Flooring is here to help you create a space that reflects your unique style and stands up to daily life.</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* MISSION / VALUES */}
-      <section className="section on-cream">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="sh-left">
-              <span className="eyebrow">What we stand for</span>
-              <h2 className="h2 mt-s">Values that guide every project.</h2>
-            </div>
-          </div>
-          <div className="mission-grid reveal">
-            <div className="mission-card c1">
-              <h3>Our Mission</h3>
-              <p>To deliver floors Sydney homeowners love — with expert guidance, honest pricing and craftsman-level installation, every time.</p>
-            </div>
-            <div className="mission-card c2">
-              <h3>Our Vision</h3>
-              <p>To be Sydney&apos;s most trusted flooring partner — known for quality, sustainability and the genuine care we bring to every home.</p>
-            </div>
-            <div className="mission-card c3">
-              <h3>Our Promise</h3>
-              <p>One team. No subcontractors. A workmanship guarantee on every floor we lay, and advice you can actually trust.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* STATS BAND */}
-      <div className="stats-band">
-        <div className="wrap">
-          <div className="stat reveal"><div className="n">2004</div><div className="l">Year established</div></div>
-          <div className="stat reveal"><div className="n">2,400+</div><div className="l">Floors installed</div></div>
-          <div className="stat reveal"><div className="n">4.9★</div><div className="l">Google rating</div></div>
-          <div className="stat reveal"><div className="n">25yr</div><div className="l">Max product warranty</div></div>
-        </div>
-      </div>
-
-      {/* WHAT MAKES US DIFFERENT */}
+      {/* SERVICES */}
       <section className="section">
         <div className="wrap">
           <div className="section-head">
             <div className="sh-left">
-              <span className="eyebrow">Why iHome</span>
-              <h2 className="h2 mt-s">What makes us different.</h2>
+              <span className="eyebrow">What we offer</span>
+              <h2 className="h2 mt-s">Premium flooring solutions tailored to you.</h2>
             </div>
           </div>
           <div className="feat-grid">
             <div className="feat-card reveal">
               <div className="fic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
               </div>
-              <h3>In-house craftsmen</h3>
-              <p>No subcontractors, ever. Our own trained team handles every install — which means consistent quality and direct accountability on every job.</p>
+              <h3>Diverse flooring range</h3>
+              <p>Hardwood, engineered timber, bamboo, laminate, and hybrid flooring — each selected for durability, beauty, and style to match every aesthetic and functional need.</p>
             </div>
             <div className="feat-card reveal">
               <div className="fic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
               </div>
-              <h3>Free in-home measure</h3>
-              <p>We come to you. Our specialists measure your space, assess the subfloor and recommend the right product — with no cost and no pressure.</p>
+              <h3>Expert guidance</h3>
+              <p>Our experienced flooring experts guide you through every step — from selecting the ideal flooring to professional installation, ensuring you find the perfect solution.</p>
             </div>
             <div className="feat-card reveal">
               <div className="fic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v7h-7M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M3 21v-7h7"/></svg>
               </div>
-              <h3>Workmanship guarantee</h3>
-              <p>Every floor we install carries our own workmanship warranty alongside the manufacturer&apos;s, so your investment is protected for the long term.</p>
+              <h3>Complete services</h3>
+              <p>Experience in all aspects of timber flooring including coatings, installation, sanding, polishing and finishing — from residential to commercial spaces.</p>
             </div>
             <div className="feat-card reveal">
               <div className="fic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
               </div>
-              <h3>On time, every time</h3>
-              <p>We respect your home and your schedule. Clear timelines, tidy worksites and a consistent record of finishing on the day we promised.</p>
+              <h3>Quality craftsmanship</h3>
+              <p>With a focus on quality craftsmanship and customer satisfaction, we bring warmth, elegance, and longevity to your home with expert precision.</p>
             </div>
             <div className="feat-card reveal">
               <div className="fic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
               </div>
-              <h3>Transparent pricing</h3>
-              <p>Detailed written quotes with no hidden extras. If something changes on-site, we tell you before we act — not after.</p>
+              <h3>Premium options</h3>
+              <p>Best prices with a variety of high-quality options, including different wood species, finishes, and plank sizes in plank, herringbone, and chevron patterns.</p>
             </div>
             <div className="feat-card reveal">
               <div className="fic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
               </div>
-              <h3>Eco-conscious range</h3>
-              <p>From FSC-certified timber to our sustainable bamboo collection, we offer options that are as kind to the planet as they are to your home.</p>
+              <h3>Local expertise</h3>
+              <p>Most experienced timber flooring consultant team serving Sydney&apos;s North Shore and Inner West. No.1 QuickStep dealers in Sydney.</p>
             </div>
           </div>
         </div>
@@ -152,12 +189,12 @@ export default function About() {
         <div className="wrap">
           <div className="split reveal">
             <div className="split-media" style={{ height: 'min(56vh, 520px)' }}>
-              <Image src="/assets/design/img-13.jpg" alt="iHome Flooring showroom interior" fill className="object-cover" />
+              <Image src="/assets/design/img-13.jpg" alt="iHome Flooring showroom" fill className="object-cover" />
             </div>
             <div>
-              <span className="eyebrow">Come see us</span>
+              <span className="eyebrow">Visit us</span>
               <h2 className="h2 mt-s">Two showrooms, one team.</h2>
-              <p className="lead mt-s" style={{ marginBottom: '20px' }}>Touch and feel hundreds of floor samples in person. Our consultants are here to help — no appointment needed.</p>
+              <p className="lead mt-s" style={{ marginBottom: '20px' }}>Come to our showrooms with the most experienced timber flooring consultant team. Touch and feel hundreds of floor samples in person.</p>
               <div className="steps" style={{ marginTop: '10px' }}>
                 <div className="step" style={{ padding: '22px 0' }}>
                   <div className="s-num">01</div>
@@ -191,8 +228,8 @@ export default function About() {
         <div className="wrap">
           <h2>Ready to start your flooring project?</h2>
           <div className="cta-r">
-            <p style={{ margin: 0, maxWidth: '40ch', fontWeight: 500 }}>Book a free in-home measure and quote — we&apos;ll come to you, assess your space and give you honest advice with no pressure.</p>
-            <div style={{ display: 'flex', gap: '14px', flexWrap: 'wrap' }}>
+            <p style={{ margin: 0, maxWidth: '40ch', fontWeight: 500 }}>Experience flooring that combines beauty with performance. Book a free in-home measure today.</p>
+            <div className="cta-buttons">
               <Link className="btn btn-primary" href="/contact">Book free measure <span className="arr">→</span></Link>
               <a className="btn btn-ghost" href="tel:0297896686" style={{ borderColor: 'rgba(26,22,19,.3)' }}>02 9789 6686</a>
             </div>
