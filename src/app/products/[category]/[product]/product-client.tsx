@@ -581,7 +581,7 @@ export function ProductPageClient({
               {Object.entries(productData.specs).map(([key, value]) => (
                 <div key={key} className="row">
                   <div className="k">{key}</div>
-                  <div className="v">{value}</div>
+                  <div className="v">{String(value)}</div>
                 </div>
               ))}
             </div>
