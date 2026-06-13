@@ -15,6 +15,9 @@ const imageMap: Record<string, string> = {
   'acorn-brown': '/assets/products/acorn-brown.jpg',
   'antique-brown': '/assets/products/antique-brown.jpg',
   'antique-white': '/assets/products/antique-white.jpg',
+  'arctic-white-timber-flooring': '/assets/products/arctic-white-timber-flooring.jpg',
+  'alpine-grey-ash-hybrid-flooring': '/assets/products/alpine-grey-ash-hybrid-flooring.jpg',
+  'authentic-oak-light-grey-laminate-flooring': '/assets/products/authentic-oak-light-grey-laminate-flooring.jpg',
 };
 
 function getFinish(product: Product): string {

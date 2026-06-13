@@ -5,15 +5,15 @@ import Link from 'next/link';
 import { useRef } from 'react';
 
 const products = [
-  { name: 'Aged Grey Oak',            category: 'Hybrid Flooring',       href: '/products/hybrid-timber-flooring',    image: '/assets/products/aged-grey-oak.jpg',                    spec: '1220 × 180 mm · 5 mm thick' },
-  { name: 'Aged Oak',                 category: 'Hybrid Flooring',       href: '/products/hybrid-timber-flooring',    image: '/assets/products/aged-oak.jpg',                         spec: '1800 × 228 mm · 9 mm thick' },
-  { name: 'Almond White',             category: 'Hybrid Flooring',       href: '/products/hybrid-timber-flooring',    image: '/assets/products/almond-white.jpg',                     spec: '1500 × 230 mm · 8 mm thick' },
-  { name: 'Acorn Brown',              category: 'Engineered Timber',      href: '/products/engineered-timber-flooring', image: '/assets/products/acorn-brown.jpg',                    spec: '600 × 120 mm · 15 mm thick' },
-  { name: 'Antique Brown',            category: 'Engineered Timber',      href: '/products/engineered-timber-flooring', image: '/assets/products/antique-brown.jpg',                  spec: '1900 × 190 mm · 14 mm thick' },
-  { name: 'Antique White',            category: 'Engineered Timber',      href: '/products/engineered-timber-flooring', image: '/assets/products/antique-white.jpg',                  spec: '1900 × 190 mm · 15 mm thick' },
-  { name: 'Acacia',                   category: 'Laminate Flooring',      href: '/products/laminate-timber-flooring',  image: '/assets/products/acacia-laminate-flooring.jpg',       spec: '1261 × 192 mm · 7 mm thick' },
-  { name: 'Authentic Oak Nature',     category: 'Laminate Flooring',      href: '/products/laminate-timber-flooring',  image: '/assets/products/authentic-oak-laminate-flooring.jpg', spec: '1261 × 192 mm · 7 mm thick' },
-  { name: 'Authentic Oak Light Grey', category: 'Laminate Flooring',      href: '/products/laminate-timber-flooring',  image: '/assets/products/authentic-oak-light-grey.jpg',       spec: '1261 × 192 mm · 7 mm thick' },
+  { name: 'Aged Grey Oak',            category: 'Hybrid Flooring',       href: '/products/hybrid-timber-flooring/aged-grey-oak',                              image: '/assets/products/aged-grey-oak.jpg',                    spec: '1220 × 180 mm · 5 mm thick' },
+  { name: 'Aged Oak',                 category: 'Hybrid Flooring',       href: '/products/hybrid-timber-flooring/aged-oak',                                   image: '/assets/products/aged-oak.jpg',                         spec: '1800 × 228 mm · 9 mm thick' },
+  { name: 'Almond White',             category: 'Hybrid Flooring',       href: '/products/hybrid-timber-flooring/almond-white',                               image: '/assets/products/almond-white.jpg',                     spec: '1500 × 230 mm · 8 mm thick' },
+  { name: 'Acorn Brown',              category: 'Engineered Timber',     href: '/products/engineered-timber-flooring/acorn-brown',                            image: '/assets/products/acorn-brown.jpg',                      spec: '600 × 120 mm · 15 mm thick' },
+  { name: 'Antique Brown',            category: 'Engineered Timber',     href: '/products/engineered-timber-flooring/antique-brown',                          image: '/assets/products/antique-brown.jpg',                    spec: '1900 × 190 mm · 14 mm thick' },
+  { name: 'Antique White',            category: 'Engineered Timber',     href: '/products/engineered-timber-flooring/antique-white',                          image: '/assets/products/antique-white.jpg',                    spec: '1900 × 190 mm · 15 mm thick' },
+  { name: 'Acacia',                   category: 'Laminate Flooring',     href: '/products/laminate-timber-flooring/acacia-laminate-flooring',                 image: '/assets/products/acacia-laminate-flooring.jpg',         spec: '1261 × 192 mm · 7 mm thick' },
+  { name: 'Authentic Oak Nature',     category: 'Laminate Flooring',     href: '/products/laminate-timber-flooring/authentic-oak-laminate-flooring',          image: '/assets/products/authentic-oak-laminate-flooring.jpg',  spec: '1261 × 192 mm · 7 mm thick' },
+  { name: 'Authentic Oak Light Grey', category: 'Laminate Flooring',     href: '/products/laminate-timber-flooring/authentic-oak-light-grey',                 image: '/assets/products/authentic-oak-light-grey.jpg',         spec: '1261 × 192 mm · 7 mm thick' },
 ];
 
 export default function ProductsCarousel() {

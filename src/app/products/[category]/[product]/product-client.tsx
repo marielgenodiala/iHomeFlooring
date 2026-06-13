@@ -14,6 +14,9 @@ const imageMap: Record<string, string[]> = {
   'acorn-brown': ['/assets/products/acorn-brown.jpg', '/assets/products/acorn-brown-2.jpg', '/assets/products/acorn-brown-3.jpg'],
   'antique-brown': ['/assets/products/antique-brown.jpg', '/assets/products/antique-brown-2.jpg'],
   'antique-white': ['/assets/products/antique-white.jpg', '/assets/products/antique-white-2.jpg', '/assets/products/antique-white-3.jpg', '/assets/products/antique-white-4.jpg'],
+  'arctic-white-timber-flooring': ['/assets/products/arctic-white-timber-flooring.jpg', '/assets/products/arctic-white-timber-flooring-2.jpg'],
+  'alpine-grey-ash-hybrid-flooring': ['/assets/products/alpine-grey-ash-hybrid-flooring.jpg', '/assets/products/alpine-grey-ash-hybrid-flooring-2.jpg'],
+  'authentic-oak-light-grey-laminate-flooring': ['/assets/products/authentic-oak-light-grey-laminate-flooring.jpg'],
 };
 
 interface ProductPageClientProps {
@@ -263,6 +266,10 @@ export function ProductPageClient({
           border-top: 1px solid var(--black);
         }
 
+        .specs .row:last-child {
+          border-bottom: 1px solid var(--black);
+        }
+
         .specs .row .k {
           font-size: 10px;
           letter-spacing: 0.12em;
@@ -288,6 +295,7 @@ export function ProductPageClient({
         .cta-row {
           display: flex;
           gap: 10px;
+          margin-top: 24px;
         }
 
         .btn-product {

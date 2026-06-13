@@ -40,12 +40,17 @@ function getBotReply(text: string): string {
 export function ChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
-    { id: '1', text: "Hi there! I'm <b>Ivy</b> from iHome Flooring. How can I help with your flooring project today?", sender: 'bot' },
+    { id: 'init', text: "Hi there! I'm <b>Ivy</b> from iHome Flooring. How can I help with your flooring project today?", sender: 'bot' },
   ]);
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const [quickDone, setQuickDone] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
+  }, []);
 
   useEffect(() => {
     if (bodyRef.current) {
@@ -54,15 +59,22 @@ export function ChatWidget() {
   }, [messages, typing]);
 
   const sendUser = (text: string) => {
-    if (!text.trim()) return;
+    if (!text.trim() || typing) return;
     const id = Date.now().toString();
-    setMessages((prev) => [...prev, { id, text, sender: 'user' }]);
+    setMessages((prev) => {
+      if (prev.some(m => m.id === id)) return prev;
+      return [...prev, { id, text, sender: 'user' }];
+    });
     setInput('');
     setQuickDone(true);
     setTyping(true);
-    setTimeout(() => {
+    timerRef.current = setTimeout(() => {
       setTyping(false);
-      setMessages((prev) => [...prev, { id: id + 'b', text: getBotReply(text), sender: 'bot' }]);
+      setMessages((prev) => {
+        const botId = id + 'b';
+        if (prev.some(m => m.id === botId)) return prev;
+        return [...prev, { id: botId, text: getBotReply(text), sender: 'bot' }];
+      });
     }, 900);
   };
 

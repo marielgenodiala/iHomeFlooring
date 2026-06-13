@@ -51,12 +51,14 @@ export function Navbar() {
       {/* ── TOP ROW: search | logo | actions ── */}
       <div className="nav-top">
 
-        <div className="nav-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-          </svg>
-          <input type="search" placeholder="Search products" aria-label="Search products" />
-        </div>
+        <form className="nav-search" action="/search" method="get" role="search">
+          <button type="submit" aria-label="Search" style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+          <input type="search" name="q" placeholder="Search products" aria-label="Search products" />
+        </form>
 
         <Link href="/" className="nav-brand" aria-label="iHome Flooring home">
           <Image
@@ -142,12 +144,14 @@ export function Navbar() {
           </button>
         </div>
 
-        <div className="ns-search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-          </svg>
-          <input type="search" placeholder="Search products" aria-label="Search products in sidebar" />
-        </div>
+        <form className="ns-search" action="/search" method="get" role="search">
+          <button type="submit" aria-label="Search" style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+            </svg>
+          </button>
+          <input type="search" name="q" placeholder="Search products" aria-label="Search products in sidebar" />
+        </form>
 
         <nav className="ns-nav">
           <Link href="/" className={isActive('/') ? 'active' : ''}>Home</Link>
