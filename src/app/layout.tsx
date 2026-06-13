@@ -19,8 +19,34 @@ const hankenGrotesk = Hanken_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "iHome Flooring — Premium Timber, Hybrid & Laminate Flooring · Sydney",
-  description: "Sydney's flooring specialists. Supply and expert installation of timber, hybrid, laminate and bamboo floors across the North Shore and Inner West.",
+  title: "Flooring Installation Services in Sydney Australia – iHome Flooring",
+  description:
+    "Expert flooring installation services across Sydney, Australia. iHome Flooring offers timber, hybrid, laminate, and bamboo floors with stylish designs, sanding, and polishing services.",
+  icons: {
+    icon: "/assets/favicon.svg",
+  },
+  openGraph: {
+    title: "Flooring Installation Services in Sydney Australia – iHome Flooring",
+    description:
+      "Expert flooring installation services across Sydney, Australia. iHome Flooring offers timber, hybrid, laminate, and bamboo floors with stylish designs, sanding, and polishing services.",
+    images: [
+      {
+        url: "/assets/meta-image.png",
+        width: 1200,
+        height: 630,
+        alt: "iHome Flooring – Sydney Flooring Installation Services",
+      },
+    ],
+    type: "website",
+    locale: "en_AU",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Flooring Installation Services in Sydney Australia – iHome Flooring",
+    description:
+      "Expert flooring installation services across Sydney, Australia. iHome Flooring offers timber, hybrid, laminate, and bamboo floors with stylish designs, sanding, and polishing services.",
+    images: ["/assets/meta-image.png"],
+  },
 };
 
 export default function RootLayout({
