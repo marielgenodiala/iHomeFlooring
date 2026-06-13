@@ -43,10 +43,10 @@ export default function ProductsCarousel() {
       <div className="pc-wrap">
         <div ref={outerRef} className="pc-outer">
           <div className="pc-track">
-            {products.map((p) => (
+            {products.map((p, i) => (
               <Link key={p.name} className="pc-slide" href={p.href}>
                 <div className="pc-img-wrap">
-                  <Image src={p.image} alt={p.name} fill className="object-cover" />
+                  <Image src={p.image} alt={p.name} fill className="object-cover" priority={i < 3} />
                   <div className="pc-cat-badge">{p.category}</div>
                 </div>
                 <div className="pc-body">

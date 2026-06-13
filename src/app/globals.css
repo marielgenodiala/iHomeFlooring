@@ -561,9 +561,9 @@ p{ margin:0 0 1em; text-wrap:pretty; }
   background-image:url('/assets/design/hero.jpg');
   background-size:cover;
   background-position:center 30%;
-  background-attachment:fixed;
   overflow:hidden;
 }
+/* background-attachment:fixed is intentionally omitted — iOS Safari ignores it on non-body elements causing the image to vanish */
 .hero-full::before{
   content:'';
   position:absolute; inset:0;

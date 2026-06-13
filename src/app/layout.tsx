@@ -60,6 +60,8 @@ export default function RootLayout({
       className={`${archivo.variable} ${hankenGrotesk.variable}`}
     >
       <head>
+        {/* Preload hero — it's a CSS background so Next.js won't auto-optimize it */}
+        <link rel="preload" as="image" href="/assets/design/hero.jpg" fetchPriority="high" />
         <Script src="/site.js" strategy="afterInteractive" />
         <Script src="/image-slot.js" strategy="afterInteractive" />
       </head>

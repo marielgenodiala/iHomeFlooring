@@ -64,7 +64,7 @@ export default function Home() {
           <div className="about-grid">
             <div className="about-media reveal in">
               <div className="am-img">
-                <Image src="/assets/design/about-image3.jpg" alt="iHome craftsmen at work" fill className="object-cover" />
+                <Image src="/assets/design/about-image3.jpg" alt="iHome craftsmen at work" fill className="object-cover" priority />
               </div>
               <div className="float">
                 <div className="stat"><div className="n">2,400<span className="u">+</span></div><div className="l">Floors laid<br />since 2004</div></div>
