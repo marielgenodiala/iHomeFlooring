@@ -62,7 +62,7 @@ export default function TestimonialsSection() {
             <h2 className="h2 mt-s">Loved by Sydney homeowners.</h2>
           </div>
           <div className="stat">
-            <div className="n">4.9<span className="u">★</span></div>
+            <div className="n">4.7<span className="u">★</span></div>
             <div className="l">From 180+ reviews</div>
           </div>
         </div>
